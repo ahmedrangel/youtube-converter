@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { createServerAdapter } from "@whatwg-node/server";
-import { AutoRouter, cors, error } from "itty-router";
+import { AutoRouter, cors, error, json } from "itty-router";
 import { download } from "./utils/download.js";
 
 const { preflight, corsify } = cors();
@@ -12,7 +12,7 @@ const router = AutoRouter({
 
 router.get("/download?", download);
 router.all("*", () =>
-  Response.json({ success: false, error: "Route not found" }, { status: 404 })
+  json({ success: false, error: "Route not found" }, { status: 404 })
 );
 
 const ittyServer = createServerAdapter((req, env, ctx) => router.fetch(req, env, ctx));
