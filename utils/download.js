@@ -16,8 +16,10 @@ export const download = async (req) => {
     const id = url.match(regex)?.[1];
     if (!id) return error(400, { error: "Invalid URL" });
 
-    console.log(`Downloading ${url}`);
-    const info = await youtubeDL(url, {
+    const cleanURL = `https://www.youtube.com/watch?v=${id}`;
+
+    console.log(`Downloading ${cleanURL}`);
+    const info = await youtubeDL(cleanURL, {
       dumpJson: true,
       ...sharedOptions
     });
