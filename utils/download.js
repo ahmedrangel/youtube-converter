@@ -1,8 +1,7 @@
 import { error } from "itty-router";
 import { processVideo } from "./processing.js";
-import { mp4 } from "./helpers.js";
+import { downloads, mp4 } from "./helpers.js";
 
-const downloads = new Map();
 
 export const download = async (req) => {
   try {
@@ -25,12 +24,8 @@ export const download = async (req) => {
 
     const promise = processVideo(id, quality);
     downloads.set(key, promise);
-    try {
-      const buffer = await promise;
-      return mp4(buffer);
-    } finally {
-      downloads.delete(key);
-    }
+    const buffer = await promise;
+    return mp4(buffer);
   } catch (err) {
     console.error(err);
     return error(500, { error: "An internal error occurred" });

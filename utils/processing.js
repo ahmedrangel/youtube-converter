@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import ffmpegPath from "ffmpeg-static";
 import youtubeDL from "youtube-dl-exec";
-import { cleanDir, sharedOptions } from "./helpers.js";
+import { cleanDir, downloads, sharedOptions } from "./helpers.js";
 
 export const processVideo = async (id, quality) => {
   const cleanURL = `https://www.youtube.com/watch?v=${id}`;
@@ -44,6 +44,10 @@ export const processVideo = async (id, quality) => {
 
     return readFile(`${tmp}.mp4`);
   } finally {
-    await cleanDir("tmp", fileName);
+    // Keep for 5 minutes before cleaning up
+    setTimeout(async () => {
+      downloads.delete(`${id}-${quality}`);
+      await cleanDir("tmp", fileName);
+    }, 5 * 60 * 1000);
   }
 };

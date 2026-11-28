@@ -23,3 +23,6 @@ export const cleanDir = async (dir, fileName) => {
 export const mp4 = async (buffer) => {
   return createResponse("video/mp4")(buffer);
 };
+
+export const downloads = new Map();
+
