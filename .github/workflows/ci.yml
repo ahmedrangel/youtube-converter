@@ -45,5 +45,5 @@ jobs:
             git pull --rebase
             export PATH="/usr/local/share/pnpm/bin:$PATH"
             pnpm i
-            rm -rf tmp/*
+            sudo rm -rf tmp/*
             pm2 restart youtube-converter --silent
