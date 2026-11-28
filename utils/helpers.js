@@ -1,5 +1,6 @@
 import { readdir, unlink } from "node:fs/promises";
 import { resolve } from "node:path";
+import { createResponse } from "itty-router";
 
 export const sharedOptions = {
   noWarnings: true,
@@ -17,4 +18,8 @@ export const cleanDir = async (dir, fileName) => {
       }
     })
   );
+};
+
+export const mp4 = async (buffer) => {
+  return createResponse("video/mp4")(buffer);
 };
