@@ -1,12 +1,12 @@
-import { error } from "itty-router";
+import { error, json } from "itty-router";
 import { processVideo } from "./processing.js";
-import { downloads, mp4 } from "./helpers.js";
+import { APP, downloads, mp4 } from "./helpers.js";
 
 
 export const download = async (req) => {
   try {
-    // const { url, quality } = await req.json();
-    const { url, quality } = req.query;
+    const { url, quality } = await req.json();
+    //const { url, quality } = req.query;
     if (!url) return error(400, { error: "URL is required" });
     if (!quality) return error(400, { error: "Quality is required" });
 
@@ -18,14 +18,14 @@ export const download = async (req) => {
 
     if (downloads.has(key)) {
       console.log(`Downloading from cache promise for ${key}`);
-      const buffer = await downloads.get(key);
-      return mp4(buffer);
+      await downloads.get(key);
+      return json({ url: `${APP.url}/tmp/${key}` });
     }
 
     const promise = processVideo(id, quality);
     downloads.set(key, promise);
-    const buffer = await promise;
-    return mp4(buffer);
+    await promise;
+    return json({ url: `${APP.url}/tmp/${key}` });
   } catch (err) {
     console.error(err);
     return error(500, { error: "An internal error occurred" });

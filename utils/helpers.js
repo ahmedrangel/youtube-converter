@@ -1,6 +1,13 @@
+import { loadEnvFile } from "node:process";
 import { readdir, unlink } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createResponse } from "itty-router";
+
+try { loadEnvFile(); } catch {}
+
+export const APP = {
+  url: process.env.APP_URL || "http://localhost:3033"
+};
 
 export const sharedOptions = {
   noWarnings: true,

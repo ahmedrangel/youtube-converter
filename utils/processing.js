@@ -44,10 +44,10 @@ export const processVideo = async (id, quality) => {
 
     return readFile(`${tmp}.mp4`);
   } finally {
-    // Keep for 5 minutes before cleaning up
+    // Keep for 30 minutes before cleaning up
     setTimeout(async () => {
       downloads.delete(`${id}-${quality}`);
       await cleanDir("tmp", fileName);
-    }, 5 * 60 * 1000);
+    }, 30 * 60 * 1000);
   }
 };
